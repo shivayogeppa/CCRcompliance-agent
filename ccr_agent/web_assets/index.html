@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCR Compliance Agent</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="command-panel" aria-label="Compliance query controls">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">§</div>
+        <div>
+          <h1>CCR Compliance Agent</h1>
+          <p class="subtitle">California regulatory research desk</p>
+        </div>
+      </div>
+
+      <form id="ask-form" class="query-form">
+        <label class="field field-large">
+          <span>Facility question</span>
+          <textarea id="query">What CCR sections apply to a restaurant in California?</textarea>
+        </label>
+
+        <div class="suggestions" aria-label="Example questions">
+          <button type="button" data-query="What CCR sections apply to a restaurant in California?">Restaurant</button>
+          <button type="button" data-query="What regulations should a movie theater operator be aware of?">Movie theater</button>
+          <button type="button" data-query="What laws apply to farms or agricultural facilities?">Farm</button>
+        </div>
+
+        <!-- Controls removed: Top K, Title filter, Answer mode, Embeddings -->
+
+        <button id="submit" class="primary-action" type="submit">
+          <span>Ask Agent</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="health-strip" aria-live="polite">
+        <span class="pulse" aria-hidden="true"></span>
+        <span id="status">Ready.</span>
+      </div>
+    </aside>
+
+    <section class="workspace" aria-label="Compliance answer workspace">
+      <div class="hero-visual" aria-hidden="true"></div>
+
+      <div class="answer-grid">
+        <article class="answer-card">
+          <header class="section-head">
+            <div>
+              <p class="eyebrow">Retrieved answer</p>
+              <h2>Compliance research response</h2>
+            </div>
+            <div id="chunk-count" class="metric">0 chunks</div>
+          </header>
+          <div id="answer" class="answer-body">Ready.</div>
+        </article>
+
+        <aside class="citation-panel" aria-label="Citations">
+          <header class="section-head compact">
+            <div>
+              <p class="eyebrow">Sources</p>
+              <h2>Citations</h2>
+            </div>
+          </header>
+          <div id="citations" class="citation-list">
+            <div class="empty-state">No citations yet.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

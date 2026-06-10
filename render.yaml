@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ccr-compliance-agent
+    env: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CCR_DB_DIR
+        value: data/chroma
+      - key: CCR_COLLECTION
+        value: ccr_sections
+      - key: EMBEDDING_PROVIDER
+        value: hash
+      - key: CCR_BOOTSTRAP_ON_STARTUP
+        value: "true"
+      - key: CCR_BOOTSTRAP_SECTIONS_FILE
+        value: examples/sample_sections.jsonl

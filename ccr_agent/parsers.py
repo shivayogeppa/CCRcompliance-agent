@@ -61,6 +61,10 @@ def classify_link(url: str, text: str = "") -> str:
     path = parsed.path.lower()
     label = clean_text(text).lower()
 
+    # If the anchor text explicitly indicates an outside/external link, treat as external
+    if any(tok in label for tok in ("outside", "external", "off site", "off-site", "external site")):
+        return "external"
+
     if "/document/" in path:
         return "section"
     if "§" in label or re.search(r"\bsection\s+[0-9]", label):

@@ -1,3 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment files
+.env
+.env.*
+
+# Data and caches
+data/raw_pages/
+data/chroma/
+data/checkpoints/
+*.sqlite3
+
+# Editor directories
+.vscode/
+.idea/
+
+# Mac / Windows
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
 .env
 .venv/
 __pycache__/

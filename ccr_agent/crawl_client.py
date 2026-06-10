@@ -15,6 +15,7 @@ class CrawlSettings:
     max_retries: int = 3
     backoff_seconds: float = 2.0
     user_agent: str = DEFAULT_USER_AGENT
+    headless: bool = True
 
 
 class CrawlFailure(RuntimeError):
@@ -42,7 +43,7 @@ class CrawlClient:
             page_timeout=settings.timeout_ms,
         )
         self._browser_config = BrowserConfig(
-            headless=True,
+            headless=settings.headless,
             user_agent=settings.user_agent,
         )
         self._crawler_cls = AsyncWebCrawler

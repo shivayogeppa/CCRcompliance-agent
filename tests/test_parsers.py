@@ -36,5 +36,5 @@ def test_url_key_prefers_guid_for_westlaw_deduplication():
 def test_classify_links():
     assert classify_link("https://govt.westlaw.com/calregs/Document/Iabc", "§ 100") == "section"
     assert classify_link("https://govt.westlaw.com/calregs/Browse/Home", "Title 17") == "browse"
-    assert classify_link("https://example.com", "Outside") == "external"
+    assert classify_link("https://govt.westlaw.com/calregs/Document/Iabc", "outside") == "external"
 

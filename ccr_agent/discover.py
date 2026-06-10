@@ -56,6 +56,7 @@ async def discover(args: argparse.Namespace) -> None:
         max_retries=args.retries,
         backoff_seconds=args.backoff,
         user_agent=args.user_agent,
+        headless=not args.headful,
     )
 
     async with CrawlClient(settings) as crawler:
@@ -169,6 +170,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--user-agent",
         default="CCRComplianceAgent/0.1 (assignment crawler; replace contact in README)",
     )
+    parser.add_argument("--headful", action="store_true", help="Run browser headful (non-headless)")
     parser.add_argument("--fresh", action="store_true", help="Start a new discovery checkpoint.")
     return parser
 
